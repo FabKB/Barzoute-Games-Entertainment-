@@ -275,7 +275,7 @@
   'use strict';
 
   // Numéro affiché sur l'écran titre, pour vérifier que la dernière version est bien chargée.
-  const VERSION = 'v44';
+  const VERSION = 'v45';
   // Langue du téléphone : français si sa première langue est le français, anglais sinon.
   const LANG = (() => { try { return /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en'; } catch (e) { return 'en'; } })();
   const T = (fr, en) => (LANG === 'fr' ? fr : en);
@@ -5011,7 +5011,15 @@
     Shop.restore = () => iap.restorePurchases().then(err => { if (err) throw err; return Shop.owned(); });
     await iap.initialize([platform]);
   }
-  if (cap && cap.isNativePlatform && cap.isNativePlatform()) startRealShop().catch(e => console.warn('Achats indisponibles', e));
+  if (cap && cap.isNativePlatform && cap.isNativePlatform()) {
+    // Dans l'app, jamais d'achat simulé : tant que la boutique d'Apple ou de Google n'est pas prête
+    // (ou si elle n'a pas pu démarrer), l'achat échoue avec la raison, au lieu de débloquer gratuitement.
+    let shopErr = new Error(T('boutique pas encore prête', 'store not ready yet'));
+    Shop.test = false;
+    Shop.buy = () => Promise.reject(shopErr);
+    Shop.restore = () => Promise.reject(shopErr);
+    startRealShop().catch(e => { shopErr = e instanceof Error ? e : new Error(String(e && e.message || e)); console.warn('Achats indisponibles', e); });
+  }
   const canCreate = () => doudous.length < FREE_DOUDOUS || Shop.owned();
   function newDoudou() {
     if (canCreate()) openCreator();
@@ -5446,7 +5454,12 @@
       Sound.unlock(); closePaywall();
       if (!gallery.hidden) renderGallery();
       openCreator();
-    }, () => { pwBuy.disabled = false; pwMsg.textContent = T('L\'achat n\'a pas pu se faire. Réessaie plus tard.', 'The purchase could not be completed. Please try again later.'); });
+    }, e => {
+      pwBuy.disabled = false;
+      // La raison technique, en petit, aide à comprendre le problème pendant les tests TestFlight.
+      const why = e && e.message ? ' (' + String(e.message).slice(0, 80) + ')' : '';
+      pwMsg.textContent = T('L\'achat n\'a pas pu se faire. Réessaie plus tard.', 'The purchase could not be completed. Please try again later.') + why;
+    });
   });
   document.getElementById('pwLater').addEventListener('click', closePaywall);
   document.getElementById('pwRestore').addEventListener('click', () => doRestore(pwMsg));

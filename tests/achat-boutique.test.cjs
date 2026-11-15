@@ -85,3 +85,22 @@ test("dans l'app : restaurer un achat", async () => {
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+test("dans l'app : si la boutique ne démarre pas, l'achat échoue et ne débloque rien", async () => {
+  // Faux téléphone sans le plugin d'achat : la bibliothèque de la boutique ne se charge pas.
+  const { ctx, page, errs } = await open(browser, { ...devices['iPhone 13'] }, () => {
+    localStorage.setItem('glace-licorne:doudous', JSON.stringify([{ id: 'd1', name: 'A', rows: ['.KK.', 'KaaK', '.KK.'], pal: { a: '#c08040' } }]));
+    window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', registerPlugin: () => ({}), Plugins: {} };
+  });
+  await page.goto(URL); await page.waitForTimeout(800);
+  await page.evaluate(() => __t.newDoudou());
+  const m = (await page.textContent('#gateQ')).match(/(\d+) × (\d+)/);
+  await page.fill('#gateA', String(m[1] * m[2])); await tap(page, '#gateOk');
+  assert.equal(await page.textContent('#pwMsg'), '', 'pas de « mode test » dans l\'app');
+  await tap(page, '#pwBuy'); await page.waitForTimeout(400);
+  assert.match(await page.textContent('#pwMsg'), /n'a pas pu se faire/);
+  assert.equal(await page.evaluate(() => localStorage.getItem('glace-licorne:atelier')), null, 'rien de débloqué');
+  assert.ok(await visible(page, '#paywall'));
+  assert.deepEqual(errs, []);
+  await ctx.close();
+});
