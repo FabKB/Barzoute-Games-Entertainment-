@@ -14,7 +14,8 @@ permissions:
 jobs:
   # Les tests du jeu (achat, doudous photo, rotation, fluidité, fusée) passent avant chaque APK.
   tests:
-    runs-on: ubuntu-latest
+    # Ubuntu 24.04 fixé : la version de Playwright du projet ne s'installe pas sur Ubuntu 26.04 (ubuntu-latest).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
