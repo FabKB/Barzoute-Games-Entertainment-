@@ -275,7 +275,7 @@
   'use strict';
 
   // Numéro affiché sur l'écran titre, pour vérifier que la dernière version est bien chargée.
-  const VERSION = 'v45';
+  const VERSION = 'v46';
   // Langue du téléphone : français si sa première langue est le français, anglais sinon.
   const LANG = (() => { try { return /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en'; } catch (e) { return 'en'; } })();
   const T = (fr, en) => (LANG === 'fr' ? fr : en);
@@ -896,6 +896,81 @@
   BLINK[12] = 'KPRPPPPPPPPPPPRPK';
   const STAR = ['...O...', '..OSO..', '.OSWSO.', 'OSSSSSO', '.OSSSO.', '.OSOSO.', 'OO...OO'];
 
+  // Le doudou cigogne : long bec rouge, aile noire, grandes pattes rouges.
+  const STORK = [
+    '.......KKKK.........',
+    '......KwwwwK........',
+    '.....KwwwwwwK.......',
+    '.....KwwKwwwwKK.....',
+    '.....KwwwwwwKrrrK...',
+    '.....KwwwwwwKrrrrK..',
+    '......KwwwwwKKdrrrK.',
+    '......KwwwwK...KdrrK',
+    '......KwwwwK.....KdK',
+    '......KwwwwK........',
+    '......KwwwwK........',
+    '......KwwwgK........',
+    '.....KwwwwgK........',
+    '....KKwwwwwgKK......',
+    '...KNNwwwwwwwgK.....',
+    '..KNNNNwwwwwwwgK....',
+    '.KNNNNNNwwwwwwwgK...',
+    'KNNNNNNNwwwwwwwwgK..',
+    'KNNNNNNwwwwwwwwwgK..',
+    '.KNNNNwwwwwwwwwggK..',
+    '..KKNwwwwwwwwwggK...',
+    '....KKgwwwwwggKK....',
+    '........rr..rr......',
+    '........rr..rr......',
+    '........rr..rr......',
+    '........dd..dd......',
+    '........rr..rr......',
+    '........rr..rr......',
+    '........rr..rr......',
+    '........rr..rr......',
+    '.......rrrr.rrrr....',
+    '.......dddd.dddd....'
+  ];
+  const STORK_BLINK = STORK.slice();
+  STORK_BLINK[3] = '.....KwwgwwwwKK.....';
+
+  // Le doudou faune : petites cornes, grandes oreilles, foulard rayé, salopette, queue rousse.
+  const FAUN = [
+    '.......Kh...hK.......',
+    '.......Khh.hhK.......',
+    '......KffhfhffK......',
+    '.KKK.KfffffffffK.KKK.',
+    'KeeefKfffffffffKfeeeK',
+    'KeeeeKfuuuuuuufKeeeeK',
+    '.KeeKfuubuuubuufKeeK.',
+    '..KKKfuubuuubuufKKK..',
+    '.....KuuuuuuuuuK.....',
+    '.....KuRuunuuRuK.....',
+    '......KuuuuuuuK......',
+    '.....KvvvvvvvvvK.....',
+    '....KzzzzzzzzzzzK....',
+    '....KvvvvvvvvvvvK....',
+    '....KooozvzoooooK....',
+    '...KuKooovzvoooKuK...',
+    '.TTKuKoooooooooKuK...',
+    'TTTKuKoooooooooKuK...',
+    'TtTTKKoooqoooooKK....',
+    '.TtTTKoooooooooK.....',
+    '..TTTKoooooooooK.....',
+    '.....KooooKooooK.....',
+    '.....KqqqqKqqqqK.....',
+    '.....KKuuKKKuuKK.....',
+    '......KuuK.KuuK......',
+    '......KuuK.KuuK......',
+    '......KuuK.KuuK......',
+    '......KuuK.KuuK......',
+    '......KuuK.KuuK......',
+    '......KKKK.KKKK......'
+  ];
+  const FAUN_BLINK = FAUN.slice();
+  FAUN_BLINK[6] = '.KeeKfuuuuuuuuufKeeK.';
+  FAUN_BLINK[7] = '..KKKfuKKuuKKuufKKK..';
+
   function makeSprite(rows, pal = PAL) {
     const c = mk(rows[0].length, rows.length), g = c.getContext('2d');
     rows.forEach((row, y) => {
@@ -909,11 +984,24 @@
   // trail : hauteur (depuis les pieds) où part l'arc-en-ciel.
   // Animation d'attente en boucle, indépendante du saut :
   // normal → tassé (on retire la ligne « cut », le haut descend d'1 px) → normal → petit détail (accent).
-  // Personnage de départ : la glace licorne. Les autres personnages sont les doudous pris en photo.
+  // Personnages de départ : la glace licorne, le doudou cigogne et le doudou faune.
+  // Les autres personnages sont les doudous pris en photo.
   const CHARS = [
     { id: 'glace', name: 'GLACE', rows: BODY, blink: BLINK, trail: 24, face: [8.5, 12], cut: 17, accent: {
       1: '.......KWK.......',          // reflet sur la corne
       3: '.K....KYYYK....K.'           // les oreilles frétillent
+    } },
+    { id: 'cigogne', name: T('CIGOGNE', 'STORK'), rows: STORK, blink: STORK_BLINK, trail: 19, face: [9.5, 4.5], cut: 9, accent: {
+      29: '........rr..rrrr....',      // elle lève une patte
+      30: '.......rrrr.dddd....',
+      31: '.......dddd.........'
+    } },
+    { id: 'faune', name: T('FAUNE', 'FAUN'), rows: FAUN, blink: FAUN_BLINK, trail: 18, face: [10.5, 8], cut: 24, accent: {
+      15: 'TT.KuKooovzvoooKuK...',     // la queue remue
+      16: 'TtTKuKoooooooooKuK...',
+      18: '.TTTKKoooqoooooKK....',
+      19: '...TTKoooooooooK.....',
+      20: '.....KoooooooooK.....'
     } }
   ].map(charFrames);
   function charFrames(c) {
@@ -4974,6 +5062,9 @@
   // L'Atelier illimité. Sur le web, l'achat est simulé (mode test). Dans l'app, startRealShop()
   // remplace buy() et restore() par le système d'achat d'Apple ou de Google.
   // buy() répond true (acheté), false (annulé) ou 'pending' (paiement en attente, Google Play).
+  // SHOP_ON = false : version gratuite, sans achat intégré. L'Atelier est illimité pour tout le monde,
+  // il n'y a ni écran d'achat ni boutique Apple/Google. Passer à true pour remettre l'Atelier illimité en vente.
+  const SHOP_ON = false;
   const FREE_DOUDOUS = 1, PRODUCT = 'atelier_illimite';
   const Shop = {
     test: true,
@@ -5011,7 +5102,7 @@
     Shop.restore = () => iap.restorePurchases().then(err => { if (err) throw err; return Shop.owned(); });
     await iap.initialize([platform]);
   }
-  if (cap && cap.isNativePlatform && cap.isNativePlatform()) {
+  if (SHOP_ON && cap && cap.isNativePlatform && cap.isNativePlatform()) {
     // Dans l'app, jamais d'achat simulé : tant que la boutique d'Apple ou de Google n'est pas prête
     // (ou si elle n'a pas pu démarrer), l'achat échoue avec la raison, au lieu de débloquer gratuitement.
     let shopErr = new Error(T('boutique pas encore prête', 'store not ready yet'));
@@ -5020,7 +5111,7 @@
     Shop.restore = () => Promise.reject(shopErr);
     startRealShop().catch(e => { shopErr = e instanceof Error ? e : new Error(String(e && e.message || e)); console.warn('Achats indisponibles', e); });
   }
-  const canCreate = () => doudous.length < FREE_DOUDOUS || Shop.owned();
+  const canCreate = () => !SHOP_ON || doudous.length < FREE_DOUDOUS || Shop.owned();
   function newDoudou() {
     if (canCreate()) openCreator();
     else openGate(openPaywall);
@@ -5372,10 +5463,11 @@
   function closeGallery() { gallery.hidden = true; }
   function renderGallery() {
     const owned = Shop.owned();
-    document.getElementById('gaInfo').textContent = owned
+    document.getElementById('gaRestore').hidden = !SHOP_ON;
+    document.getElementById('gaInfo').textContent = !SHOP_ON ? T('Crée autant de doudous que tu veux !', 'Make as many toys as you like!') : owned
       ? T('Atelier illimité : crée autant de doudous que tu veux !', 'Unlimited Workshop: make as many toys as you like!')
       : (doudous.length ? T('Ton doudou est offert. Pour en créer d\'autres, il faut l\'Atelier illimité.', 'Your first toy is free. To make more, you need the Unlimited Workshop.') : T('Ton premier doudou est offert !', 'Your first toy is free!'));
-    document.getElementById('gaReset').hidden = !(Shop.test && owned);
+    document.getElementById('gaReset').hidden = !(SHOP_ON && Shop.test && owned);
     gaList.textContent = '';
     if (!doudous.length) { const p0 = document.createElement('p'); p0.textContent = T('Pas encore de doudou en photo.', 'No photo toys yet.'); gaList.append(p0); }
     for (const d of doudous) {

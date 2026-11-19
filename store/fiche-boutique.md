@@ -37,6 +37,9 @@ Cours, saute et ramasse des étoiles à travers 4 mondes tirés au hasard parmi 
 • et l'Île des Pirates, son rocher tête de mort, son trésor et son gentil kraken.
 Au bout du voyage, direction Cap Canaveral : on monte dans la fusée et… 3, 2, 1, décollage !
 
+TROIS HÉROS, PLUS LE TIEN
+Joue avec la glace licorne, le doudou cigogne ou le doudou faune… ou avec ton propre doudou.
+
 TON DOUDOU DEVIENT UN HÉROS
 Prends ton doudou en photo : le jeu le transforme en personnage en pixels, avec ses couleurs, ses yeux et son sourire. Il court, saute et cligne des yeux comme un vrai héros de jeu vidéo.
 Tout se passe dans le téléphone : la photo n'est envoyée nulle part.
@@ -49,7 +52,7 @@ POUR LES PARENTS
 • Aucune publicité, aucun suivi, aucune donnée collectée.
 • Aucun lien vers l'extérieur, aucune discussion en ligne.
 • Fonctionne sans connexion Internet.
-• Le premier doudou est offert. L'Atelier illimité (créer autant de doudous qu'on veut) est un achat unique, sans abonnement, protégé par un contrôle parental.
+• Entièrement gratuit : aucun achat dans l'app, aucun abonnement. On peut créer autant de doudous qu'on veut.
 
 **Mots-clés App Store** (100 caractères max, séparés par des virgules) :
 doudou,peluche,enfant,course,licorne,pixel,photo,fusée,dragon,glace,saut,étoiles,famille
@@ -85,6 +88,9 @@ Run, jump and collect stars across 4 worlds picked at random from:
 • and Pirate Island, with its skull rock, its treasure and its friendly kraken.
 At the end of the journey, it's off to Cape Canaveral: hop into the rocket and… 3, 2, 1, lift-off!
 
+THREE HEROES, PLUS YOURS
+Play as the unicorn ice cream, the stork plushie or the faun plushie… or as your very own plushie.
+
 YOUR PLUSHIE BECOMES THE HERO
 Take a photo of a soft toy and the game turns it into a pixel character, with its colours, eyes and smile. It runs, jumps and blinks like a real video-game hero.
 Everything happens on the device: the photo is never uploaded.
@@ -97,7 +103,7 @@ FOR PARENTS
 • No ads, no tracking, no data collected.
 • No external links, no online chat.
 • Works offline.
-• The first plushie is free. The Unlimited Workshop (create as many plushies as you like) is a one-time purchase, no subscription, behind a parental gate.
+• Completely free: no in-app purchases, no subscription. Make as many plushies as you like.
 
 **App Store keywords** (100 max):
 plushie,soft toy,kids,runner,unicorn,pixel,photo,rocket,dragon,ice cream,jump,stars,family
@@ -114,26 +120,26 @@ Langue du jeu : français si le téléphone est en français, anglais pour toute
 
 **Google Play – Sécurité des données (Data safety)**
 - L'app collecte-t-elle ou partage-t-elle des données ? **Non.**
-  (Les photos sont traitées dans le téléphone et jamais transmises ; les achats passent par Google Play.)
+  (Les photos sont traitées dans le téléphone et jamais transmises.)
 - Chiffrement en transit : sans objet (aucune donnée envoyée).
 - Suppression des données : les données restent dans le téléphone ; supprimer un doudou dans la galerie ou désinstaller l'app les efface.
 
 **Google Play – Public cible et contenu**
 - Tranches d'âge : à choisir (par exemple 5 ans et moins, 6-8 ans). Cibler les enfants place l'app dans le programme « Familles » de Google : règles plus strictes, déjà respectées par le jeu (pas de pub, pas de SDK tiers, pas de données envoyées).
 - Annonces : **Non, l'app ne contient pas d'annonces.**
-- Achats intégrés : **Oui** (un achat unique).
+- Achats intégrés : **Non** (version gratuite ; l'Atelier illimité payant pourra revenir dans une mise à jour).
 
 **App Store – Confidentialité (étiquette « App Privacy »)**
 - **Données non collectées** (Data Not Collected).
 
 **App Store – Catégorie Enfants**
 - Tranche d'âge à choisir (5 ans et moins, ou 6-8 ans).
-- Règle 1.3 d'Apple : pas d'achat ni de lien sans contrôle parental → le contrôle parental (« Combien font 8 × 7 ? ») est déjà en place devant l'achat.
+- Règle 1.3 d'Apple : pas d'achat ni de lien sans contrôle parental → la version gratuite n'a ni achat ni lien vers l'extérieur. (Si l'achat revient, le contrôle parental « Combien font 8 × 7 ? » est prêt devant.)
 
 **Classification du contenu (questionnaire IARC / Apple)**
 - Violence : aucune de la part du joueur (on court, on saute, on ramasse des étoiles). À signaler honnêtement si le questionnaire le demande : des spectacles de décor sans effet sur le jeu, dont un monstre géant façon dessin animé qui crache du feu (Japon) et un gorille géant sur l'Empire State Building (New York).
 - Pas de jeu d'argent, pas de contenu généré partagé en ligne, pas de discussion.
-- Achats numériques : oui.
+- Achats numériques : non.
 
 ---
 

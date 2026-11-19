@@ -2,7 +2,10 @@
 // galerie (renommer, supprimer), restaurer, et tout est gardé après rechargement.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { chromium, devices, URL, open, tap, visible, fixture } = require('./helpers.cjs');
+const { chromium, devices, URL, open: openGame, tap, visible, fixture } = require('./helpers.cjs');
+
+// Ces tests vérifient l'achat : on active la boutique.
+const open = (b, ctxOpts, init) => openGame(b, ctxOpts, init, { shop: true });
 
 let browser;
 before(async () => { browser = await chromium.launch(); });
@@ -69,7 +72,7 @@ test('case « + » au toucher : atelier pour le 1er doudou, contrôle parental p
   const vp = page.viewportSize();
   // La case « + » est la dernière carte : on balaie la rangée de droite à gauche jusqu'à ouvrir une fenêtre.
   const tapPlus = async () => {
-    for (let fx = 0.75; fx > 0.4; fx -= 0.04) {
+    for (let fx = 0.92; fx > 0.4; fx -= 0.04) {
       await page.touchscreen.tap(vp.width * fx, vp.height * 0.6); await page.waitForTimeout(200);
       if (await visible(page, '#creator') || await visible(page, '#gate')) return;
       await page.evaluate(() => { const h = document.getElementById('btnHome'); if (!h.hidden) h.click(); }); await page.waitForTimeout(150);

@@ -6,7 +6,7 @@ Une glace licorne en pixel art court de plateforme en plateforme en laissant der
 
 ### Jouer
 
-Ouvre `index.html` dans un navigateur (Chrome, Safari…), sur téléphone ou sur ordinateur, puis choisis ton personnage : la glace licorne, ou un doudou que tu as pris en photo. Quand il y a beaucoup de doudous, les flèches sur les côtés font défiler les pages.
+Ouvre `index.html` dans un navigateur (Chrome, Safari…), sur téléphone ou sur ordinateur, puis choisis ton personnage : la glace licorne, le doudou cigogne, le doudou faune, ou un doudou que tu as pris en photo. Quand il y a beaucoup de doudous, les flèches sur les côtés font défiler les pages.
 
 - **Toucher l'écran** (ou Espace / flèche haut) : sauter. Garde le doigt appuyé pour sauter plus haut.
 - **Toucher une 2e fois en l'air** : double saut.
@@ -29,16 +29,16 @@ Astuce iPhone : une image déjà détourée (sans fond) est utilisée telle quel
 
 Tout se passe dans le téléphone : la photo n'est envoyée nulle part. Les doudous sont gardés dans la mémoire du navigateur ; s'ils disparaissent (données du site effacées), il suffit de les refaire.
 
-### Mes doudous et l'Atelier illimité
+### Mes doudous
 
 La petite grille dans le coin d'un doudou ouvre **MES DOUDOUS** : on y choisit, renomme ou supprime ses doudous (supprimer demande deux touchers).
 
-- Le **premier doudou est offert**. À partir du deuxième, la case **+ NOUVEAU** passe par le contrôle parental et l'écran d'achat.
-- Pour en créer d'autres, il faut l'**Atelier illimité** : un achat unique, sans abonnement ni publicité.
-- Avant l'écran d'achat, un **contrôle parental** pose une multiplication (« Combien font 8 × 7 ? »).
-- **RESTAURER MES ACHATS** retrouve un achat déjà fait.
+**Version gratuite (réglage actuel)** : l'Atelier est illimité pour tout le monde, la case **+ NOUVEAU** ouvre toujours l'atelier photo, sans achat, sans écran d'achat et sans contrôle parental. Dans l'app, la boutique d'Apple ou de Google n'est même pas chargée.
 
-Sur le web, l'achat est en **mode test** : aucun paiement réel, et un lien « ANNULER L'ACHAT (TEST) » dans la galerie permet de recommencer. Dans l'app iOS et Android, l'achat passe par Apple ou Google (plugin `capacitor-plugin-cdv-purchase`, produit `atelier_illimite`, sans serveur de vérification) ; voir `store/achat-integre.md`.
+L'achat de l'**Atelier illimité** reste dans le code, désactivé par le réglage `SHOP_ON = false` dans `index.html`. Avec `SHOP_ON = true` :
+- le premier doudou est offert ; à partir du deuxième, la case + NOUVEAU passe par un contrôle parental (« Combien font 8 × 7 ? ») puis par l'écran d'achat (achat unique, sans abonnement) ;
+- RESTAURER MES ACHATS retrouve un achat déjà fait ;
+- sur le web, l'achat est en mode test (aucun paiement réel) ; dans l'app iOS et Android, il passe par Apple ou Google (plugin `capacitor-plugin-cdv-purchase`, produit `atelier_illimite`, sans serveur de vérification), et si la boutique ne démarre pas, l'achat échoue au lieu de débloquer l'Atelier ; voir `store/achat-integre.md`.
 
 ### Les plateformes
 
@@ -122,13 +122,13 @@ Le jeu est en **français** si la première langue du téléphone (ou du navigat
 Le même jeu est emballé en vraie app avec **Capacitor** : `index.html`, la police et les icônes sont copiés dans les projets `android/` et `ios/`.
 
 - **Identifiant de l'app** : `com.barzoute.glacelicorne` (dans `capacitor.config.json`). Il pourra encore changer jusqu'à la première publication dans les boutiques, plus après.
-- **Données** : dans l'app, les doudous, l'achat et les records sont aussi gardés dans le stockage de l'app (extension Preferences), plus sûr que celui de la page.
+- **Données** : dans l'app, les doudous, l'achat (s'il est activé) et les records sont aussi gardés dans le stockage de l'app (extension Preferences), plus sûr que celui de la page.
 - **Compteur d'images** : en bas à droite, « 60 FPS x3 » donne le nombre d'images par seconde et la finesse de l'image. S'il reste sous 50 pendant 3 secondes de jeu, le jeu baisse la finesse d'un cran (une seule fois) pour redevenir fluide.
 - **Autorisations** : appareil photo (et album sur iOS), avec un texte qui explique que la photo reste dans le téléphone.
 
 Pour préparer les projets sur un ordinateur : `npm install`, puis `npm run sync`.
 
-**Tests** : `npm test` lance les tests du jeu dans un navigateur (achat et doudous, détourage photo sur les images de `tests/fixtures`, rotation, fluidité à 90 Hz, étoiles de la piste de la fusée). Sur GitHub, ils passent avant chaque compilation de l'APK : si un test échoue, pas de nouvel APK.
+**Tests** : `npm test` lance les tests du jeu dans un navigateur (version gratuite, achat et doudous, détourage photo sur les images de `tests/fixtures`, rotation, fluidité à 90 Hz, étoiles de la piste de la fusée). Sur GitHub, ils passent avant chaque compilation de l'APK : si un test échoue, pas de nouvel APK.
 
 **Android** : à chaque envoi sur la branche `app`, GitHub Actions compile un APK de test et le publie dans la Release **« App Android (test) »** : sur la page du dépôt, rubrique **Releases** (à droite sur ordinateur, plus bas sur téléphone), fichier `glace-licorne-test.apk`. Il s'installe sur un téléphone Android en autorisant l'installation d'applications inconnues. L'APK de test est toujours signé avec la même clé de test (`android/test-signing/`) : une nouvelle version s'installe par-dessus l'ancienne et garde les doudous.
 

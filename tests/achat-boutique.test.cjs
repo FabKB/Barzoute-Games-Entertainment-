@@ -2,7 +2,10 @@
 // prix de la boutique, annulation, paiement en attente, achat réussi et restauration.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { chromium, devices, URL, open, tap, visible } = require('./helpers.cjs');
+const { chromium, devices, URL, open: openGame, tap, visible } = require('./helpers.cjs');
+
+// Ces tests vérifient l'achat : on active la boutique.
+const open = (b, ctxOpts, init) => openGame(b, ctxOpts, init, { shop: true });
 
 let browser;
 before(async () => { browser = await chromium.launch(); });
