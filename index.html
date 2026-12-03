@@ -275,7 +275,7 @@
   'use strict';
 
   // Numéro affiché sur l'écran titre, pour vérifier que la dernière version est bien chargée.
-  const VERSION = 'v46';
+  const VERSION = 'v47';
   // Langue du téléphone : français si sa première langue est le français, anglais sinon.
   const LANG = (() => { try { return /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en'; } catch (e) { return 'en'; } })();
   const T = (fr, en) => (LANG === 'fr' ? fr : en);
@@ -4410,8 +4410,9 @@
     ctx.globalAlpha = 1;
   }
 
+  // Le compteur d'images par seconde n'apparaît qu'en mode test (5 touchers sur le numéro de version).
   function drawFps() {
-    if (!fps) return;
+    if (!fps || !testUnlock) return;
     ctx.globalAlpha = 0.85;
     const x = Math.round(W - safe.r - 74), y = Math.round(H - safe.b - 12);
     ctx.fillStyle = '#1f1533'; ctx.fillRect(x, y, 72, 10);
